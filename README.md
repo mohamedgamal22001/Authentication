@@ -1,175 +1,75 @@
-# 🔐 Laravel Authentication Series
+# Laravel Authentication Application
 
-This repository contains the **step-by-step source code** for the **Laravel Authentication Series** on YouTube.
+A Laravel 12 web application demonstrating account registration, sign-in, account verification, password recovery, social sign-in, profile updates, and session management.
 
-Each folder represents a specific lesson, allowing you to follow the project from basic authentication to advanced security features in a structured and progressive way.
+## Features
 
----
+- Register and sign in with email or phone number
+- Verify an account by email or phone OTP
+- Request a password reset and change a password
+- Request a passwordless magic sign-in link by email
+- Social sign-in through Google, GitHub, or Facebook using Laravel Socialite
+- Edit a user profile and manage active sessions
+- Assign users to roles through the application's role-management screens
+- Store roles and permissions using the app's own Eloquent models and relationships
 
-## 📚 Project Purpose
+The role and permission relationships are implemented in application code. This project does not use Laravel Sanctum or Spatie's roles-and-permissions package.
 
-The goal of this series is to build a **complete and production-ready authentication system** using Laravel, covering modern authentication techniques used in real-world applications.
+## Tech stack
 
----
-
-## 🚀 Features Implemented
-
-### 🔐 Authentication System
-- Login using **Email or Phone**
-- User Registration
-- Logout & Logout from All Devices
-- Password Reset & Change Password
-- Secure Password Hashing
-- Account Verification (Email / Phone OTP)
-- Passwordless Authentication (Magic Link / OTP Login)
-- User Profile Management
-- Manage Active Sessions Across Devices
-
----
-
-### 🌐 Social Authentication
-- Google Login
-- Facebook Login
-- GitHub Login
-
----
-
-### 🔒 Authorization & Access Control
-- Role & Permission System
-- Admin Dashboard for User Management
-- Restrict Access Based on Roles
-- Secure Middleware Protection
-
----
-
-## 📁 Project Structure
-
-Each folder represents a video lesson:
-
-```
-/episode-01-auth-basic
-/episode-02-register-login
-/episode-03-otp-verification
-/episode-04-social-login
-/episode-05-password-reset
-...
-```
-
-This allows you to:
-- Follow step-by-step progression
-- Understand each feature independently
-- Track development history easily
-
----
-
-## 🛠 Tech Stack
-
-- Laravel 11
-- MySQL
-- Laravel Sanctum
+- Laravel 12
+- PHP 8.2+
+- MySQL or another Laravel-supported database
 - Laravel Socialite
-- OTP / Email Services
-- Role & Permission Packages (Spatie)
-- PHP 8+
 
----
-
-## ⚙️ Installation
-
-Clone the repository:
+## Setup
 
 ```bash
-git clone https://github.com/USERNAME/laravel-authentication-series.git
-
-cd laravel-authentication-series
-```
-
-Install dependencies:
-
-```bash
+git clone https://github.com/mohamedgamal22001/Authentication.git
+cd Authentication
 composer install
-```
-
-Setup environment:
-
-```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-Run migrations:
+Configure the database and mail settings in `.env`, then run:
 
 ```bash
 php artisan migrate
-```
-
-Start development server:
-
-```bash
+npm install
+npm run build
 php artisan serve
 ```
 
----
+## Web application routes
 
-## 🔐 Authentication Flow
+This is a web application. The routes below are registered in `routes/web.php`; they are not API endpoints.
 
-```
-User Registration
-        ↓
-Email / Phone Verification
-        ↓
-Login (Token Generated)
-        ↓
-Access Protected Routes
-        ↓
-Role & Permission Check
-```
+| Route | Purpose |
+|---|---|
+| `GET/POST /register` | Show and submit registration |
+| `GET/POST /login` | Show and submit sign-in |
+| `POST /logout` | Sign out |
+| `GET/POST /forget-password` | Request a password reset |
+| `POST /reset-password` | Submit a password reset |
+| `GET /verify-account/{identifier}` | Show account verification page |
+| `POST /verify-account` | Submit verification OTP |
+| `GET /reset-password/{token}` | Show password reset page |
+| `POST /reset-password` | Submit a new password |
+| `GET/POST /magic-login` | Request a magic link |
+| `GET /magic-login/{user}` | Handle a signed magic link |
+| `GET /auth/{driver}/redirect` | Start supported social sign-in |
+| `GET /auth/{driver}/callback` | Handle social sign-in callback |
+| `GET /profile` | View profile (authenticated) |
+| `PUT /profile` | Update profile (authenticated) |
+| `POST /change-password` | Change password (authenticated) |
+| `GET /roles` | View roles |
+| `POST /roles` | Create a role |
+| `PUT/PATCH /roles/{role}` | Update a role |
+| `DELETE /roles/{role}` | Delete a role |
+| `GET /users` | View users |
+| `GET /users/{user}/change-role` | Assign roles to a user |
 
----
+## Role data
 
-## 📡 API Overview
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/register | Register new user |
-| POST | /api/login | Login user |
-| POST | /api/logout | Logout user |
-| POST | /api/password/reset | Reset password |
-| GET | /api/user | Get authenticated user |
-
----
-
-## 🎯 Learning Outcomes
-
-By completing this series, you will learn:
-
-- How authentication works in Laravel
-- How to build secure APIs
-- How to implement OTP authentication
-- How to integrate social login
-- How to manage roles & permissions
-- How to structure large Laravel projects
-
----
-
-## 📌 Notes
-
-- This project is designed for **learning and production-level understanding**
-- Each episode builds on the previous one
-- Best used alongside the YouTube tutorial series
-
----
-
-## 🚀 Future Improvements
-
-- Two-Factor Authentication (2FA)
-- JWT Authentication
-- Device Tracking & Security Logs
-- API Rate Limiting Enhancements
-- Real-time Notifications
-
----
-
-## 👨‍💻 Author
-
-Built as part of a Laravel Authentication educational series focused on real-world backend development practices.
+The application defines `User`, `Role`, and `Permission` models with many-to-many relationships. The app includes role-management routes and user-role assignment. It does not rely on Sanctum or Spatie for these features.
